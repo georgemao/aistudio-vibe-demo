@@ -77,16 +77,16 @@ export default function App() {
   const today = new Date().toISOString().split('T')[0];
 
   return (
-    <div className="min-h-screen bg-[#f5f5f5] text-[#1a1a1a] font-sans selection:bg-emerald-100">
+    <div className="min-h-screen bg-stone-100 text-stone-900 font-sans selection:bg-orange-100">
       <header className="bg-white border-b border-black/5 sticky top-0 z-50">
         <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-bold">A</div>
+            <div className="w-8 h-8 bg-orange-600 rounded-lg flex items-center justify-center text-white font-bold">A</div>
             <span className="font-semibold tracking-tight text-lg">Acme DMV</span>
           </div>
-          <div className="flex items-center gap-4 text-sm text-zinc-500">
+          <div className="flex items-center gap-4 text-sm text-stone-500">
             <span className="hidden sm:inline">Official Government Portal</span>
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <ShieldCheck className="w-4 h-4 text-orange-600" />
           </div>
         </div>
       </header>
@@ -100,11 +100,11 @@ export default function App() {
                 {step === 2 && "Choose Date & Time"}
                 {step === 3 && "Confirm Details"}
               </h1>
-              <span className="text-sm font-mono text-zinc-400 uppercase tracking-widest">Step {step} of 3</span>
+              <span className="text-sm font-mono text-stone-400 uppercase tracking-widest">Step {step} of 3</span>
             </div>
-            <div className="h-1 bg-zinc-200 rounded-full overflow-hidden">
+            <div className="h-1 bg-stone-200 rounded-full overflow-hidden">
               <motion.div 
-                className="h-full bg-emerald-600"
+                className="h-full bg-orange-600"
                 initial={{ width: '33%' }}
                 animate={{ width: `${(step / 3) * 100}%` }}
               />
@@ -125,17 +125,17 @@ export default function App() {
                 <button
                   key={service.id}
                   onClick={() => { setSelectedService(service); nextStep(); }}
-                  className="group bg-white p-6 rounded-2xl border border-black/5 shadow-sm hover:shadow-md hover:border-emerald-200 transition-all text-left flex items-center justify-between"
+                  className="group bg-white p-6 rounded-2xl border border-black/5 shadow-sm hover:shadow-md hover:border-orange-200 transition-all text-left flex items-center justify-between"
                 >
                   <div>
-                    <h3 className="text-lg font-medium mb-1 group-hover:text-emerald-700 transition-colors">{service.name}</h3>
-                    <p className="text-zinc-500 text-sm">{service.description}</p>
-                    <div className="mt-3 flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase">
+                    <h3 className="text-lg font-medium mb-1 group-hover:text-orange-700 transition-colors">{service.name}</h3>
+                    <p className="text-stone-500 text-sm">{service.description}</p>
+                    <div className="mt-3 flex items-center gap-2 text-xs font-mono text-stone-400 uppercase">
                       <Clock className="w-3 h-3" />
                       {service.duration} Minutes
                     </div>
                   </div>
-                  <ChevronRight className="w-5 h-5 text-zinc-300 group-hover:text-emerald-500 transition-colors" />
+                  <ChevronRight className="w-5 h-5 text-stone-300 group-hover:text-orange-500 transition-colors" />
                 </button>
               ))}
             </motion.div>
@@ -151,15 +151,15 @@ export default function App() {
             >
               <div className="bg-white p-8 rounded-2xl border border-black/5 shadow-sm space-y-6">
                 <div>
-                  <label className="block text-xs font-mono text-zinc-400 uppercase tracking-widest mb-3">Select Date</label>
+                  <label className="block text-xs font-mono text-stone-400 uppercase tracking-widest mb-3">Select Date</label>
                   <div className="relative">
-                    <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400" />
+                    <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400" />
                     <input 
                       type="date" 
                       min={today}
                       value={selectedDate}
                       onChange={(e) => setSelectedDate(e.target.value)}
-                      className="w-full pl-12 pr-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none transition-all"
+                      className="w-full pl-12 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -169,7 +169,7 @@ export default function App() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                   >
-                    <label className="block text-xs font-mono text-zinc-400 uppercase tracking-widest mb-3">Available Times</label>
+                    <label className="block text-xs font-mono text-stone-400 uppercase tracking-widest mb-3">Available Times</label>
                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
                       {availableSlots.length > 0 ? (
                         availableSlots.map((time) => (
@@ -178,15 +178,15 @@ export default function App() {
                             onClick={() => setSelectedTime(time)}
                             className={`py-3 rounded-xl text-sm font-medium transition-all ${
                               selectedTime === time 
-                                ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-200' 
-                                : 'bg-zinc-50 text-zinc-600 hover:bg-zinc-100 border border-zinc-200'
+                                ? 'bg-orange-600 text-white shadow-lg shadow-orange-200' 
+                                : 'bg-stone-50 text-stone-600 hover:bg-stone-100 border border-stone-200'
                             }`}
                           >
                             {time}
                           </button>
                         ))
                       ) : (
-                        <div className="col-span-full py-8 text-center text-zinc-400 flex flex-col items-center gap-2">
+                        <div className="col-span-full py-8 text-center text-stone-400 flex flex-col items-center gap-2">
                           <AlertCircle className="w-6 h-6" />
                           <p>No slots available for this date.</p>
                         </div>
@@ -197,13 +197,13 @@ export default function App() {
               </div>
 
               <div className="flex justify-between">
-                <button onClick={prevStep} className="flex items-center gap-2 text-zinc-500 hover:text-zinc-800 transition-colors">
+                <button onClick={prevStep} className="flex items-center gap-2 text-stone-500 hover:text-stone-800 transition-colors">
                   <ArrowLeft className="w-4 h-4" /> Back
                 </button>
                 <button 
                   disabled={!selectedDate || !selectedTime}
                   onClick={nextStep}
-                  className="bg-emerald-600 text-white px-8 py-3 rounded-xl font-medium shadow-lg shadow-emerald-100 hover:bg-emerald-700 disabled:opacity-50 disabled:shadow-none transition-all"
+                  className="bg-orange-600 text-white px-8 py-3 rounded-xl font-medium shadow-lg shadow-orange-100 hover:bg-orange-700 disabled:opacity-50 disabled:shadow-none transition-all"
                 >
                   Continue
                 </button>
@@ -222,45 +222,45 @@ export default function App() {
               <div className="bg-white p-8 rounded-2xl border border-black/5 shadow-sm space-y-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="space-y-4">
-                    <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-widest">Appointment Summary</h3>
+                    <h3 className="text-xs font-mono text-stone-400 uppercase tracking-widest">Appointment Summary</h3>
                     <div className="space-y-3">
-                      <div className="flex items-center gap-3 text-zinc-700">
-                        <FileText className="w-4 h-4 text-emerald-600" />
+                      <div className="flex items-center gap-3 text-stone-700">
+                        <FileText className="w-4 h-4 text-orange-600" />
                         <span className="font-medium">{selectedService?.name}</span>
                       </div>
-                      <div className="flex items-center gap-3 text-zinc-700">
-                        <Calendar className="w-4 h-4 text-emerald-600" />
+                      <div className="flex items-center gap-3 text-stone-700">
+                        <Calendar className="w-4 h-4 text-orange-600" />
                         <span>{new Date(selectedDate).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
                       </div>
-                      <div className="flex items-center gap-3 text-zinc-700">
-                        <Clock className="w-4 h-4 text-emerald-600" />
+                      <div className="flex items-center gap-3 text-stone-700">
+                        <Clock className="w-4 h-4 text-orange-600" />
                         <span>{selectedTime}</span>
                       </div>
                     </div>
                   </div>
 
                   <form onSubmit={handleBooking} className="space-y-4">
-                    <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-widest">Customer Information</h3>
+                    <h3 className="text-xs font-mono text-stone-400 uppercase tracking-widest">Customer Information</h3>
                     <div className="space-y-4">
                       <div className="relative">
-                        <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+                        <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
                         <input 
                           required
                           placeholder="Full Name"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full pl-12 pr-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
+                          className="w-full pl-12 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none transition-all"
                         />
                       </div>
                       <div className="relative">
-                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
                         <input 
                           required
                           type="email"
                           placeholder="Email Address"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full pl-12 pr-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
+                          className="w-full pl-12 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none transition-all"
                         />
                       </div>
                     </div>
@@ -269,13 +269,13 @@ export default function App() {
               </div>
 
               <div className="flex justify-between">
-                <button onClick={prevStep} className="flex items-center gap-2 text-zinc-500 hover:text-zinc-800 transition-colors">
+                <button onClick={prevStep} className="flex items-center gap-2 text-stone-500 hover:text-stone-800 transition-colors">
                   <ArrowLeft className="w-4 h-4" /> Back
                 </button>
                 <button 
                   onClick={handleBooking}
                   disabled={loading || !formData.name || !formData.email}
-                  className="bg-emerald-600 text-white px-12 py-3 rounded-xl font-medium shadow-lg shadow-emerald-100 hover:bg-emerald-700 disabled:opacity-50 transition-all flex items-center gap-2"
+                  className="bg-orange-600 text-white px-12 py-3 rounded-xl font-medium shadow-lg shadow-orange-100 hover:bg-orange-700 disabled:opacity-50 transition-all flex items-center gap-2"
                 >
                   {loading ? "Processing..." : "Confirm Booking"}
                 </button>
@@ -290,26 +290,26 @@ export default function App() {
               animate={{ opacity: 1, scale: 1 }}
               className="bg-white p-12 rounded-3xl border border-black/5 shadow-xl text-center space-y-6"
             >
-              <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-20 h-20 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
               <h2 className="text-3xl font-light tracking-tight">Appointment Confirmed</h2>
-              <p className="text-zinc-500 max-w-md mx-auto">
-                Thank you, <span className="text-zinc-800 font-medium">{formData.name}</span>. 
-                A confirmation email has been sent to <span className="text-zinc-800 font-medium">{formData.email}</span>.
+              <p className="text-stone-500 max-w-md mx-auto">
+                Thank you, <span className="text-stone-800 font-medium">{formData.name}</span>. 
+                A confirmation email has been sent to <span className="text-stone-800 font-medium">{formData.email}</span>.
               </p>
-              <div className="bg-zinc-50 p-6 rounded-2xl border border-zinc-100 inline-block text-left w-full max-w-sm">
-                <div className="text-xs font-mono text-zinc-400 uppercase mb-4">Booking Details</div>
+              <div className="bg-stone-50 p-6 rounded-2xl border border-stone-100 inline-block text-left w-full max-w-sm">
+                <div className="text-xs font-mono text-stone-400 uppercase mb-4">Booking Details</div>
                 <div className="space-y-2 text-sm">
-                  <div className="flex justify-between"><span className="text-zinc-400">Service:</span> <span className="font-medium">{selectedService?.name}</span></div>
-                  <div className="flex justify-between"><span className="text-zinc-400">Date:</span> <span className="font-medium">{selectedDate}</span></div>
-                  <div className="flex justify-between"><span className="text-zinc-400">Time:</span> <span className="font-medium">{selectedTime}</span></div>
+                  <div className="flex justify-between"><span className="text-stone-400">Service:</span> <span className="font-medium">{selectedService?.name}</span></div>
+                  <div className="flex justify-between"><span className="text-stone-400">Date:</span> <span className="font-medium">{selectedDate}</span></div>
+                  <div className="flex justify-between"><span className="text-stone-400">Time:</span> <span className="font-medium">{selectedTime}</span></div>
                 </div>
               </div>
               <div>
                 <button 
                   onClick={() => window.location.reload()}
-                  className="text-emerald-600 font-medium hover:text-emerald-700 transition-colors"
+                  className="text-orange-600 font-medium hover:text-orange-700 transition-colors"
                 >
                   Book another appointment
                 </button>
@@ -320,7 +320,7 @@ export default function App() {
       </main>
 
       <footer className="max-w-4xl mx-auto px-6 py-12 border-t border-black/5 text-center">
-        <p className="text-zinc-400 text-sm">© 2026 Acme DMV. All rights reserved. | Privacy Policy | Terms of Service</p>
+        <p className="text-stone-400 text-sm">© 2026 Acme DMV. All rights reserved. | Privacy Policy | Terms of Service</p>
       </footer>
     </div>
   );
