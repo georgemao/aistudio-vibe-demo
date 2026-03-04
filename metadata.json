@@ -1,0 +1,5 @@
+{
+  "name": "Acme DMV Scheduler",
+  "description": "A professional online appointment scheduling system for Acme DMV services, allowing customers to book licenses, registrations, and more.",
+  "requestFramePermissions": []
+}
